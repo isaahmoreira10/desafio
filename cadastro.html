@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: green;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover { background: darkgreen; }
+        a { display: block; margin-top: 10px; text-align: center; }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Cadastro</h2>
+
+    <input id="usuario" type="text" placeholder="Usuário">
+    <input id="senha" type="password" placeholder="Senha">
+
+    <button onclick="cadastrar()">Cadastrar</button>
+
+    <a href="index.html">Voltar ao Login</a>
+</div>
+
+<script>
+    function cadastrar() {
+        let user = document.getElementById("usuario").value;
+        let pass = document.getElementById("senha").value;
+
+        if (user === "" || pass === "") {
+            alert("Preencha todos os campos!");
+            return;
+        }
+
+        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+        if (usuarios.some(u => u.usuario === user)) {
+            alert("Este usuário já existe!");
+            return;
+        }
+
+        usuarios.push({ usuario: user, senha: pass });
+
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+        alert("Usuário cadastrado com sucesso!");
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

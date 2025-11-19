@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover { background: darkred; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Bem-vindo, <span id="userName"></span>!</h1>
+    <p>Você está logado no sistema.</p>
+
+    <button onclick="logout()">Sair</button>
+</div>
+
+<script>
+    let usuarioLogado = localStorage.getItem("logado");
+
+    if (!usuarioLogado) {
+        window.location.href = "index.html";
+    }
+
+    document.getElementById("userName").innerText = usuarioLogado;
+
+    function logout() {
+        localStorage.removeItem("logado");
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>
